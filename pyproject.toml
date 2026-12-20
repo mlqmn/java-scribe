@@ -3,12 +3,15 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "keterbacaan-prasasti"
+name = "java-scribe"
 version = "0.1.0"
 description = "Peningkatan keterbacaan foto prasasti dengan CLAHE dan penapisan morfologi"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.24", "opencv-python-headless>=4.8", "Pillow>=10"]
+
+[project.optional-dependencies]
+gui = ["PySide6-Essentials>=6.8,<7"]
 
 [project.scripts]
 prasasti = "prasasti.cli:main"

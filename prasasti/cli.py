@@ -1,4 +1,5 @@
 import argparse
+import sys
 from pathlib import Path
 
 from .image_io import read_rgb, write_images
@@ -6,7 +7,20 @@ from .pipeline import enhance_inscription
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Perjelas aksara pada foto prasasti.")
+    parser = argparse.ArgumentParser(
+        description="Perjelas aksara pada foto prasasti.",
+        epilog="Buka antarmuka desktop dengan python -m prasasti gui.",
+    )
+    argv = sys.argv[1:] if argv is None else argv
+    if argv == ["gui"]:
+        try:
+            from .gui import main as launch_gui
+        except ModuleNotFoundError as error:
+            if error.name != "PySide6":
+                raise
+            parser.exit(1, 'Pasang dependensi desktop dengan python -m pip install -e ".[gui]"\n')
+        return launch_gui()
+
     parser.add_argument("input", type=Path, help="Path foto sumber")
     parser.add_argument("output", type=Path, help="Path citra hasil, misalnya hasil.png")
     parser.add_argument("--stages", type=Path, help="Folder untuk citra grayscale dan CLAHE")

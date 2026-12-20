@@ -1,10 +1,26 @@
-# Peningkatan Keterbacaan Aksara pada Prasasti Bersejarah Menggunakan Peningkatan Kontras Adaptif dan Penapisan Morfologi
+# Java-Scribe
+
+## Unduh aplikasi
+
+[Windows EXE dan Linux AppImage](https://github.com/mlqmn/java-scribe/releases/latest) untuk x86-64. Pada Linux, beri izin eksekusi dengan `chmod +x java-scribe-x86_64.AppImage` sebelum menjalankan aplikasi.
+
+
+Peningkatan keterbacaan aksara pada prasasti bersejarah menggunakan peningkatan kontras adaptif dan penapisan morfologi.
 
 Program Python untuk memperjelas guratan pada foto prasasti. Hasilnya berupa citra grayscale dengan ukuran piksel yang sama dengan foto setelah orientasi EXIF diterapkan.
 
-## Menjalankan program
+## Antarmuka desktop
 
-Jalankan perintah ini dari folder repo dengan Python 3.10 atau yang lebih baru. Ganti `data/prasasti.jpg` dengan path foto Anda.
+```powershell
+python -m pip install -e ".[gui]"
+python -m prasasti gui
+```
+
+Pilih **Buka foto** untuk menampilkan foto asli dan hasil pengolahan. Ubah parameter lalu pilih **Terapkan**. Menu pada panel hasil menampilkan citra grayscale, CLAHE, atau hasil akhir. Gulir untuk memperbesar dan seret untuk menggeser citra. **Simpan PNG** mengekspor tahap yang sedang ditampilkan dalam resolusi penuh.
+
+## Baris perintah
+
+Jalankan perintah ini dari folder repo dengan Python 3.10 atau yang lebih baru. Sediakan foto prasasti Anda di `data/prasasti.jpg` atau sesuaikan path sumber.
 
 ```powershell
 python -m pip install -e .
